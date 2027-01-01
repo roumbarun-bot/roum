@@ -1,5 +1,5 @@
 /* ==========================================================================
-   오늘의 마음향 — 비공개 시연 (roumbarun.kr/maumhyang/)
+   내면의 정원 — 비공개 시연 (roumbarun.kr/maumhyang/)
    톤: 웜 오트밀 · 보태니컬 그린 · 우드 액센트
    글꼴: MaruBuri(제목, 자체 내장 woff) + 시스템 산세리프(Pretendard 등)
    ========================================================================== */
@@ -214,9 +214,17 @@ main { position: relative; z-index: 1; }
   margin-bottom: 20px;
 }
 .intro-title:focus { outline: none; }
+.intro-sub {
+  font-family: var(--font-serif-r);
+  font-size: clamp(1.24rem, 4.9vw, 1.48rem);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--wood-dark);
+  margin: -8px 0 12px;
+}
 .intro-lead {
   font-family: var(--font-serif-r);
-  font-size: clamp(1.06rem, 4vw, 1.2rem);
+  font-size: clamp(1.02rem, 3.8vw, 1.12rem);
   line-height: 1.75;
   color: var(--ink-soft);
   margin-bottom: 34px;
@@ -568,19 +576,19 @@ main { position: relative; z-index: 1; }
 .chip--check[aria-pressed="true"] .box { background: var(--green); border-color: var(--green); }
 .chip--check[aria-pressed="true"] .box::after { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1); }
 .chip--none { border-style: dashed; }
-.chip--skip {
-  flex-basis: 100%;
-  justify-content: flex-start;
-  border-color: rgba(154, 123, 95, 0.42);
-  background: rgba(244, 238, 228, 0.55);
-  color: var(--wood-dark);
+.skip-first { margin: 0 0 22px; }
+.btn-skip-record {
+  justify-content: space-between;
+  padding: 0 22px 0 26px;
+  text-align: left;
+  font-size: 0.98rem;
+  background: rgba(255, 253, 249, 0.9);
+  border-color: rgba(154, 123, 95, 0.45);
+  color: var(--green-deep);
 }
-.chip--skip[aria-pressed="true"] {
-  background: var(--wood);
-  border-color: var(--wood);
-  color: #FBF8F3;
-}
-.chip--skip[aria-pressed="true"] .box { background: var(--wood); border-color: var(--wood); }
+.btn-skip-record svg { width: 18px; height: 18px; color: var(--wood); transition: transform 0.25s var(--ease); }
+.btn-skip-record:hover { border-color: var(--wood); background: var(--oat-soft); }
+.btn-skip-record:hover svg { transform: translateX(3px); }
 
 .free-field { margin-bottom: 22px; }
 .free-field label {
@@ -627,9 +635,31 @@ main { position: relative; z-index: 1; }
   margin-top: 8px;
 }
 .nav-row .btn-primary { flex: 1; max-width: 300px; }
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  max-width: 392px;
+}
+.nav-right .btn-primary { min-width: 0; }
+.btn-skip {
+  flex: none;
+  padding: 0 10px;
+  font-size: 0.9rem;
+  color: var(--wood-dark);
+  text-decoration-color: rgba(154, 123, 95, 0.4);
+}
 
 /* ---------- 04. 결과 ---------- */
-.result-layout { display: flex; flex-direction: column; gap: 28px; }
+/* 모바일: 제목 → 성찰 질문·이유 → 큰 그림 → 루틴·메모 순서 */
+.result-layout { display: flex; flex-direction: column; }
+.result-head { order: 1; }
+.result-core { order: 2; }
+.result-art { order: 3; margin: 12px 0 28px; }
+.result-rest { order: 4; }
 
 .art-frame {
   margin: 0 auto;
@@ -828,10 +858,15 @@ main { position: relative; z-index: 1; }
   .result-layout {
     display: grid;
     grid-template-columns: minmax(0, 350px) minmax(0, 1fr);
-    gap: 56px;
+    grid-template-areas: "art head" "art core" "art rest";
+    column-gap: 56px;
+    row-gap: 0;
     align-items: start;
   }
-  .result-art { position: sticky; top: 32px; }
+  .result-head { grid-area: head; order: 0; }
+  .result-core { grid-area: core; order: 0; }
+  .result-art { grid-area: art; order: 0; position: sticky; top: 32px; margin: 0; }
+  .result-rest { grid-area: rest; order: 0; }
   .art-frame { max-width: none; padding: 14px; border-radius: 30px; }
   .art-frame img { border-radius: 20px; }
   .panel { padding: 26px 26px; }

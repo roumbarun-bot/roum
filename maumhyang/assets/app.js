@@ -1,5 +1,5 @@
 /* ==========================================================================
-   오늘의 마음향 — 비공개 시연 스크립트
+   내면의 정원 — 비공개 시연 스크립트 (경로 /maumhyang/ 유지)
    · 서버 저장 없음 / 분석 트래커 없음 / 모든 응답은 브라우저 메모리에만
    · 메모 한 줄만 localStorage(이 기기)에 저장
    ========================================================================== */
@@ -188,6 +188,8 @@
     qTextLabel: $("#qTextLabel"),
     qBack: $("#qBack"),
     qNext: $("#qNext"),
+    qSkip: $("#qSkip"),
+    skipOilBtn: $("#skipOilBtn"),
     dislikeChips: $("#dislikeChips"),
     dislikeHint: $("#dislikeHint"),
     step3Back: $("#step3Back"),
@@ -402,6 +404,18 @@
     }
   }
 
+  function onQSkip() {
+    if (state.qIndex < 2) {
+      state.qIndex += 1;
+      renderQuestion();
+      try { el.qTitle.focus({ preventScroll: true }); } catch (e) {}
+      window.scrollTo(0, 0);
+    } else {
+      renderStep3();
+      go("step3");
+    }
+  }
+
   /* ---------------- 03. 선호·기피 향 ---------------- */
   function dislikeCount() { return Object.keys(state.dislikes).length; }
 
@@ -410,15 +424,11 @@
       var on = false;
       if (b.hasAttribute("data-dislike")) on = !!state.dislikes[b.getAttribute("data-dislike")];
       else if (b.hasAttribute("data-none")) on = state.noDislike;
-      else if (b.hasAttribute("data-skip")) on = state.skipOil;
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
     var chosen = state.card ? CARD_OIL[state.card] : null;
-    if (state.skipOil) {
-      el.dislikeHint.hidden = false;
-      el.dislikeHint.textContent = "향 추천 없이, 질문으로만 오늘의 마음을 정리하는 화면으로 이어져요.";
-    } else if (chosen && state.dislikes[chosen]) {
+    if (chosen && state.dislikes[chosen]) {
       el.dislikeHint.hidden = false;
       el.dislikeHint.textContent = "고르신 그림의 향이 포함되어 있어요. 불편하신 향은 피해 다른 향으로 안내해 드릴게요.";
     } else {
@@ -426,27 +436,31 @@
       el.dislikeHint.textContent = "";
     }
 
-    el.step3Next.textContent = state.skipOil ? "질문만으로 마치기" : "오늘의 마음향 보기";
+    el.step3Next.textContent = "오늘의 향 보기";
   }
 
   function onDislikeClick(e) {
     var chip = e.target.closest(".chip");
     if (!chip) return;
 
-    if (chip.hasAttribute("data-skip")) {
-      state.skipOil = !state.skipOil;
-      if (state.skipOil) { state.dislikes = {}; state.noDislike = false; }
-    } else if (chip.hasAttribute("data-none")) {
+    if (chip.hasAttribute("data-none")) {
       state.noDislike = !state.noDislike;
-      if (state.noDislike) { state.dislikes = {}; state.skipOil = false; }
+      if (state.noDislike) state.dislikes = {};
     } else if (chip.hasAttribute("data-dislike")) {
       var id = chip.getAttribute("data-dislike");
       if (state.dislikes[id]) delete state.dislikes[id];
       else state.dislikes[id] = true;
       state.noDislike = false;
-      state.skipOil = false;
     }
     renderStep3();
+  }
+
+  /* 향 추천 없이 내 기록만 보기 → 향 없이 마무리(성찰 기록) 화면으로 바로 이동 */
+  function onSkipOil() {
+    state.dislikes = {};
+    state.noDislike = false;
+    state.skipOil = true;
+    renderEnding(computeResult());
   }
 
   /* ---------------- 결과 계산 ---------------- */
@@ -601,7 +615,7 @@
   function buildSummary() {
     var res = state.result;
     var lines = [];
-    lines.push("[마음향 시연 · 상담 모드]");
+    lines.push("[내면의 정원 · 상담 모드]");
     lines.push("일시: " + stamp(new Date()));
     if (state.card) lines.push("고르신 그림: " + OILS[CARD_OIL[state.card]].name + " 그림");
 
@@ -736,8 +750,10 @@
     });
     el.qNext.addEventListener("click", onQNext);
     el.qBack.addEventListener("click", onQBack);
+    el.qSkip.addEventListener("click", onQSkip);
 
     el.dislikeChips.addEventListener("click", onDislikeClick);
+    el.skipOilBtn.addEventListener("click", onSkipOil);
     el.step3Back.addEventListener("click", function () {
       state.qIndex = 2;
       renderQuestion();

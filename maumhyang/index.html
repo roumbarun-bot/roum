@@ -7,9 +7,9 @@
 <meta name="googlebot" content="noindex,nofollow">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="format-detection" content="telephone=no">
-<title>오늘의 마음향 · ROUM &amp; BARUN</title>
+<title>내면의 정원 · 오늘의 나, 오늘의 향 · ROUM &amp; BARUN</title>
 <meta name="description" content="그림 한 장과 세 가지 질문으로 오늘의 나를 잠시 들여다보는 1분 리추얼">
-<meta property="og:title" content="오늘의 마음향">
+<meta property="og:title" content="내면의 정원 · 오늘의 나, 오늘의 향">
 <meta property="og:description" content="그림 한 장과 세 가지 질문으로 오늘의 나를 잠시 들여다보는 1분 리추얼">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://roumbarun.kr/maumhyang/">
@@ -27,7 +27,7 @@
   <div class="topbar-inner">
     <span class="brand">
       <svg class="brand-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-7 3.2-12.4 8.3-14.6C20 12.4 16.8 17.8 12 21Zm0 0C12 14 8.8 8.6 3.7 6.4 4 12.4 7.2 17.8 12 21Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>마음향</span>
+      <span>내면의 정원</span>
     </span>
     <div class="topbar-right">
       <span class="mode-chip" id="modeChip" hidden>상담 모드</span>
@@ -48,7 +48,8 @@
         <span class="swatch swatch-4"></span>
       </div>
       <p class="eyebrow">ROUM &amp; BARUN · 1분 리추얼</p>
-      <h1 class="intro-title" id="introTitle" tabindex="-1">오늘의 마음향</h1>
+      <h1 class="intro-title" id="introTitle" tabindex="-1">내면의 정원</h1>
+      <p class="intro-sub">오늘의 나, 오늘의 향</p>
       <p class="intro-lead">그림 한 장과 세 가지 질문으로<br>오늘의 나를 잠시 들여다보는 1분 리추얼</p>
 
       <div class="mode-switch" id="modeSwitch" role="group" aria-label="보기 모드">
@@ -72,7 +73,7 @@
     <div class="wrap wrap--wide">
       <p class="eyebrow">첫 번째 · 그림</p>
       <h2 class="s-title" id="step1Title" tabindex="-1">마음이 가는 그림 한 장을<br>골라 주세요</h2>
-      <p class="s-sub">아직 어떤 향인지는 알려 드리지 않아요. 이름 없이, 눈이 머무는 그림을 먼저 골라 주세요.</p>
+      <p class="s-sub">눈길이 가는 한 장을 골라 보세요. 향은 마지막에 알려드릴게요.</p>
 
       <div class="card-grid" id="cardGrid" role="group" aria-label="식물 그림 네 장"></div>
 
@@ -106,7 +107,10 @@
 
       <div class="nav-row">
         <button type="button" class="btn btn-text" id="qBack">이전</button>
-        <button type="button" class="btn btn-primary" id="qNext" disabled>다음 질문</button>
+        <div class="nav-right">
+          <button type="button" class="btn btn-text btn-skip" id="qSkip">건너뛰기</button>
+          <button type="button" class="btn btn-primary" id="qNext" disabled>다음 질문</button>
+        </div>
       </div>
     </div>
   </section>
@@ -116,7 +120,14 @@
     <div class="wrap">
       <p class="eyebrow">세 번째 · 향</p>
       <h2 class="s-title" id="step3Title" tabindex="-1">불편하거나 피하고 싶은<br>향이 있나요?</h2>
-      <p class="s-sub">해당되는 향이 있으면 모두 골라 주세요. 없으면 ‘없음’을, 향 없이 질문만 마치고 싶다면 맨 아래 항목을 골라 주세요.</p>
+      <p class="s-sub">해당되는 향이 있으면 모두 골라 주세요. 없으면 ‘없음’을 골라 주세요.</p>
+
+      <div class="skip-first">
+        <button type="button" class="btn btn-ghost btn-wide btn-skip-record" id="skipOilBtn">
+          향 추천 없이 내 기록만 보기
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
 
       <div class="chips chips--multi" id="dislikeChips" role="group" aria-label="불편하거나 피하고 싶은 향">
         <button type="button" class="chip chip--check" data-dislike="lavender" aria-pressed="false"><span class="box" aria-hidden="true"></span>라벤더</button>
@@ -124,14 +135,13 @@
         <button type="button" class="chip chip--check" data-dislike="rosemary" aria-pressed="false"><span class="box" aria-hidden="true"></span>로즈마리</button>
         <button type="button" class="chip chip--check" data-dislike="frankincense" aria-pressed="false"><span class="box" aria-hidden="true"></span>프랭킨센스</button>
         <button type="button" class="chip chip--check chip--none" data-none="1" aria-pressed="false"><span class="box" aria-hidden="true"></span>없음</button>
-        <button type="button" class="chip chip--check chip--skip" data-skip="1" aria-pressed="false"><span class="box" aria-hidden="true"></span>향 없이 질문만 마치고 싶어요</button>
       </div>
 
       <p class="inline-hint" id="dislikeHint" aria-live="polite" hidden></p>
 
       <div class="nav-row">
         <button type="button" class="btn btn-text" id="step3Back">이전</button>
-        <button type="button" class="btn btn-primary" id="step3Next">오늘의 마음향 보기</button>
+        <button type="button" class="btn btn-primary" id="step3Next">오늘의 향 보기</button>
       </div>
     </div>
   </section>
@@ -145,13 +155,15 @@
             <img id="resImg" src="assets/img/card-1.webp" width="864" height="1152" alt="">
           </figure>
         </div>
-        <div class="result-info">
-          <p class="eyebrow">오늘의 마음향</p>
+        <div class="result-head">
+          <p class="eyebrow">오늘의 향</p>
           <h2 class="result-name" id="resName" tabindex="-1">라벤더</h2>
           <p class="result-en" id="resEn">LAVENDER</p>
 
           <div class="notice" id="resSwitch" hidden></div>
+        </div>
 
+        <div class="result-core">
           <blockquote class="quote-card">
             <span class="quote-mark" aria-hidden="true">“</span>
             <p id="resQuestion"></p>
@@ -162,7 +174,9 @@
             <div class="why-text" id="resWhy"></div>
             <p class="fine" id="resTip"></p>
           </section>
+        </div>
 
+        <div class="result-rest">
           <section class="panel routine" aria-labelledby="routineLabel">
             <div class="routine-head">
               <div>
@@ -202,7 +216,7 @@
   <!-- ============ 05. 향 없이 마무리 (질문만) ============ -->
   <section class="screen" data-screen="ending" aria-labelledby="endTitle">
     <div class="wrap">
-      <p class="eyebrow">오늘의 마음향</p>
+      <p class="eyebrow">내면의 정원</p>
       <div class="ending-art" id="endArt">
         <img id="endImg" src="assets/img/card-1.webp" width="864" height="1152" alt="">
       </div>
@@ -231,7 +245,7 @@
   <section class="screen" data-screen="done" aria-labelledby="doneTitle">
     <div class="wrap wrap--narrow done-wrap">
       <svg class="done-leaf" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42c0-14 6.4-24.8 16.6-29.2C40 24.8 33.6 35.6 24 42Zm0 0C24 28 17.6 17.2 7.4 12.8 8 24.8 14.4 35.6 24 42Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h2 class="s-title done-title" id="doneTitle" tabindex="-1">오늘의 마음향을<br>마무리해요</h2>
+      <h2 class="s-title done-title" id="doneTitle" tabindex="-1">내면의 정원을<br>마무리해요</h2>
       <p class="s-sub">잠시 들여다본 마음을 그대로 안고,<br>편안한 하루 보내세요.</p>
       <button type="button" class="btn btn-ghost" id="doneRestartBtn">처음부터 다시</button>
     </div>
