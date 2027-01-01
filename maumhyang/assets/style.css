@@ -78,10 +78,10 @@ body {
   color: var(--ink);
   background-color: var(--oat);
   background-image:
-    radial-gradient(1100px 760px at 8% -8%, rgba(158, 172, 150, 0.22), transparent 62%),
-    radial-gradient(1000px 720px at 106% 2%, rgba(226, 190, 158, 0.18), transparent 62%),
-    radial-gradient(960px 720px at 48% 112%, rgba(216, 201, 176, 0.22), transparent 66%);
-  background-attachment: fixed;
+    radial-gradient(1100px 820px at 6% 0%, rgba(158, 172, 150, 0.22), transparent 62%),
+    radial-gradient(1000px 780px at 104% 0%, rgba(226, 190, 158, 0.18), transparent 62%),
+    radial-gradient(1000px 820px at 50% 100%, rgba(216, 201, 176, 0.22), transparent 66%);
+  background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   word-break: keep-all;
