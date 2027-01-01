@@ -1233,6 +1233,14 @@ ol {
   white-space: nowrap;
 }
 
+.price-panel-note {
+  margin: -8px 0 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--wood-dark);
+}
+
 .price-block .price-table {
   width: 100%;
   border: 0;
