@@ -600,10 +600,10 @@ ol {
 
 .hero {
   --hero-title-size: clamp(38px, 5.4vw, 78px);
-  --hero-photo: 480px;
+  --hero-photo: 440px;
   position: relative;
   overflow: hidden;
-  padding: clamp(28px, 3.6vw, 50px) 0 clamp(44px, 5vw, 72px);
+  padding: clamp(26px, 3.1vw, 44px) 0 clamp(40px, 4.4vw, 62px);
 }
 
 .hero-stage {
@@ -620,8 +620,19 @@ ol {
   z-index: 1;
 }
 
+.hero-brand {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(12.5px, 1vw, 14.5px);
+  line-height: 1.4;
+  letter-spacing: 0.36em;
+  padding-left: 0.36em;
+  color: var(--green);
+  margin-bottom: clamp(8px, 0.9vw, 12px);
+}
+
 .hero-head .eyebrow {
-  margin-bottom: clamp(12px, 1.4vw, 18px);
+  margin-bottom: clamp(12px, 1.2vw, 16px);
 }
 
 .hero-title {
@@ -706,7 +717,7 @@ ol {
 
 /* 3층 — 사진 아래 JULIO HORVATH 명언 · 센터 소개 · 버튼 */
 .hero-quote {
-  margin: clamp(24px, 2.4vw, 32px) auto 0;
+  margin: clamp(22px, 2vw, 28px) auto 0;
   max-width: 700px;
 }
 
@@ -737,9 +748,24 @@ ol {
   color: var(--ink-soft);
 }
 
+.hero-sub {
+  text-wrap: balance;
+}
+
 .hero-sub strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+.hero-proof {
+  margin: clamp(18px, 1.7vw, 24px) auto 0;
+  max-width: 680px;
+  font-size: clamp(12.5px, 1.05vw, 14px);
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: var(--wood-dark);
+  text-wrap: balance;
 }
 
 .hero-actions {
@@ -747,7 +773,7 @@ ol {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: clamp(24px, 2.6vw, 34px);
+  margin-top: clamp(22px, 2.2vw, 30px);
 }
 
 /* ---------- 신뢰 배지 띠 ---------- */
@@ -912,6 +938,65 @@ ol {
   width: 30px;
   height: 1.5px;
   margin: 0 auto 20px;
+  background: var(--wood);
+}
+
+/* 이념 섹션 — 브랜드 철학 에디토리얼 콜아웃 (운동은 1시간, 일상은 23시간) */
+
+.phil-quote {
+  margin: clamp(56px, 6.5vw, 92px) auto 0;
+  max-width: 820px;
+  padding: clamp(6px, 0.8vw, 12px) 0 clamp(6px, 0.8vw, 12px) clamp(26px, 3.2vw, 44px);
+  border-left: 1.5px solid var(--wood);
+  text-align: left;
+}
+
+.phil-quote blockquote {
+  margin: 0;
+}
+
+.phil-quote-lead {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1.34;
+  letter-spacing: -0.02em;
+  color: var(--green);
+}
+
+.phil-quote-body {
+  margin-top: clamp(20px, 2.2vw, 30px);
+}
+
+.phil-quote-body p {
+  font-family: var(--font-serif-regular);
+  font-size: clamp(16px, 1.35vw, 18.5px);
+  line-height: 1.9;
+  letter-spacing: -0.005em;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.phil-quote-body p + p {
+  margin-top: 1.15em;
+}
+
+.phil-quote-sign {
+  margin-top: clamp(22px, 2.2vw, 30px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  letter-spacing: 0.32em;
+  color: var(--wood-dark);
+}
+
+.phil-quote-sign::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 1.5px;
   background: var(--wood);
 }
 
@@ -3254,6 +3339,24 @@ ol {
 
   .hero-quote {
     max-width: 460px;
+  }
+
+  .phil-quote {
+    margin-top: 46px;
+    padding-left: 20px;
+  }
+
+  .phil-quote-lead {
+    font-size: clamp(24px, 6.8vw, 30px);
+  }
+
+  .phil-quote-body p {
+    font-size: 15.8px;
+    line-height: 1.86;
+  }
+
+  .phil-br {
+    display: none;
   }
 
   .sig-grid {
