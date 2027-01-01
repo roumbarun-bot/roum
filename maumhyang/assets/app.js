@@ -521,7 +521,7 @@
 
     var notes = extraNotes();
     if (notes.length) {
-      paras.push("곁들여 적어 주신 한 줄은 " + notes.map(esc).join(", ") + "였어요.");
+      paras.push("한 줄 메모로 " + notes.map(esc).join(", ") + "도 남겨 주셨어요.");
     }
 
     if (res.switched) {
