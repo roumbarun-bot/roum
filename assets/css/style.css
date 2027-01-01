@@ -841,39 +841,49 @@ ol {
 }
 
 .strength-label {
-  margin-top: clamp(40px, 5vw, 64px);
-  margin-bottom: 18px;
-  font-size: 12px;
+  margin-top: clamp(44px, 5.5vw, 76px);
+  margin-bottom: 24px;
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   color: var(--wood);
 }
 
+/* 6열 그리드: 1행 01·02·03 = 2열씩(3장), 2행 04·05 = 3열씩(2장) — 빈칸 없이 대칭 */
 .strength-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
   list-style: none;
 }
 
 .strength-item {
-  padding: 26px 26px 28px;
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 2.6vw, 40px) clamp(26px, 2.4vw, 36px) clamp(30px, 2.8vw, 42px);
   border: 1px solid var(--line);
   border-radius: var(--radius-m);
   background: rgba(255, 255, 255, 0.6);
 }
 
+.strength-item:nth-child(n+4) {
+  grid-column: span 3;
+}
+
 .strength-no {
   display: block;
   font-family: var(--font-serif-regular);
-  font-size: 15px;
+  font-size: clamp(23px, 2.1vw, 30px);
+  line-height: 1;
+  letter-spacing: 0.03em;
   color: var(--wood);
-  margin-bottom: 10px;
+  margin-bottom: clamp(14px, 1.4vw, 20px);
 }
 
 .strength-item p {
-  font-size: 15.5px;
-  line-height: 1.72;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.7;
   color: var(--ink-soft);
 }
 
@@ -903,46 +913,6 @@ ol {
   height: 1.5px;
   margin: 0 auto 20px;
   background: var(--wood);
-}
-
-/* 인용 블록 (딥그린 포인트) */
-
-.quote-block {
-  margin-top: clamp(44px, 6vw, 76px);
-  padding: clamp(36px, 5vw, 64px) clamp(24px, 5vw, 72px);
-  border-radius: var(--radius-l);
-  background: var(--green);
-  color: #F2EDE3;
-  text-align: center;
-}
-
-.quote-block blockquote {
-  margin: 0;
-}
-
-.quote-block blockquote p {
-  font-family: var(--font-serif-regular);
-  font-size: clamp(20px, 2.4vw, 30px);
-  line-height: 1.62;
-  letter-spacing: -0.01em;
-  color: #F4EFE5;
-}
-
-.quote-block figcaption {
-  margin-top: 22px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  color: var(--sage);
-}
-
-.quote-block figcaption small {
-  display: block;
-  margin-top: 8px;
-  font-size: 12.5px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: rgba(244, 239, 229, 0.66);
 }
 
 /* ---------- 스튜디오 갤러리 ---------- */
@@ -3094,11 +3064,25 @@ ol {
     --hero-photo: 440px;
   }
 
-  .strength-grid,
   .program-grid,
   .column-grid,
   .related-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 강점 카드: 태블릿 2열 — 01~04 두 장씩, 05는 한 줄 전체 */
+  .strength-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .strength-item,
+  .strength-item:nth-child(n+4) {
+    grid-column: auto;
+  }
+
+  .strength-item:nth-child(5) {
+    grid-column: 1 / -1;
   }
 
   .tool-grid {
@@ -3182,11 +3166,22 @@ ol {
     grid-template-columns: 1fr;
   }
 
-  .strength-grid,
   .program-grid,
   .column-grid,
   .related-grid {
     grid-template-columns: 1fr;
+  }
+
+  /* 강점 카드: 모바일 1열 — 모든 카드가 한 줄 전체 */
+  .strength-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .strength-item,
+  .strength-item:nth-child(n+4),
+  .strength-item:nth-child(5) {
+    grid-column: auto;
   }
 
   .option-grid,
@@ -3263,10 +3258,6 @@ ol {
 
   .trust-statement i {
     margin: 0 8px;
-  }
-
-  .quote-block {
-    border-radius: 22px;
   }
 
   .callout {
