@@ -1212,6 +1212,27 @@ ol {
   background: var(--wood);
 }
 
+.price-panel-time {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 3px 10px 4px;
+  border: 1px solid rgba(140, 114, 91, 0.32);
+  border-radius: 999px;
+  background: var(--oat);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--wood-dark);
+  vertical-align: middle;
+  transform: translateY(-3px);
+}
+
+.price-panel-title .price-panel-time {
+  white-space: nowrap;
+}
+
 .price-block .price-table {
   width: 100%;
   border: 0;
