@@ -23,8 +23,6 @@
       en: 'Lavender',
       keywords: ['잠깐의 쉼', '부드러운 여유'],
       question: '오늘 하루, 나를 위해 내려놓아도 좋을 한 가지는 무엇인가요?',
-      oilHref: 'shop/#oil-lavender',
-      oilLabel: '스토어에서 라벤더 보기'
     },
     {
       id: 'orange',
@@ -33,8 +31,6 @@
       en: 'Orange Sweet',
       keywords: ['가벼운 환기', '밝은 리듬'],
       question: '지금 내 기분에 작은 햇빛을 들여놓는다면 어떤 순간일까요?',
-      oilHref: 'shop/#oil-orange',
-      oilLabel: '스토어에서 오렌지 스윗 보기'
     },
     {
       id: 'rosemary',
@@ -43,8 +39,6 @@
       en: 'Rosemary Camphor',
       keywords: ['또렷한 집중', '새로운 시작'],
       question: '흐릿했던 생각 중 지금 가장 먼저 정리하고 싶은 한 가지는 무엇인가요?',
-      oilHref: 'shop/#oil-rosemary',
-      oilLabel: '스토어에서 로즈마리 캠퍼 보기'
     },
     {
       id: 'frankincense',
@@ -53,8 +47,6 @@
       en: 'Frankincense',
       keywords: ['고요한 중심', '깊은 호흡'],
       question: '바쁜 소리들 사이에서 지금 내 몸이 가장 듣고 싶어 하는 말은 무엇인가요?',
-      oilHref: 'shop/#oil-frankincense',
-      oilLabel: '스토어에서 프랭킨센스 보기'
     }
   ];
 
@@ -195,11 +187,6 @@
       escapeHtml(card.question) +
       '</blockquote>' +
       '<div class="aroma-result-links">' +
-      '<a class="btn btn-primary" href="' +
-      escapeHtml(card.oilHref) +
-      '">' +
-      escapeHtml(card.oilLabel) +
-      ' <span class="arrow" aria-hidden="true">→</span></a>' +
       '<a class="btn btn-ghost" href="#find">케어·향기 찾기</a>' +
       '</div>' +
       '<button type="button" class="aroma-reset" id="aroma-reset">↺ 다시 뽑기</button>' +

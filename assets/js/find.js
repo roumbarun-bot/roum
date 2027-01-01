@@ -16,7 +16,7 @@
     'pilates-1on1': {
       name: '재활 필라테스 1:1 레슨',
       tag: '움직임 · 1:1 레슨',
-      desc: '물리치료학을 전공한 이지민 원장이 몸의 상태를 살피고, 필라테스 기구·자이로토닉과 맨몸 움직임을 함께 진행합니다.',
+      desc: '물리치료사 원장이 몸의 상태를 살피고, 필라테스 기구·자이로토닉과 맨몸 움직임을 함께 진행합니다.',
       href: '#program-rehab',
       linkLabel: '재활 필라테스 보기'
     },
@@ -30,7 +30,7 @@
     'bareun-1on1': {
       name: '바른바디플로우 1:1 세션',
       tag: '기능적 움직임 · 1:1',
-      desc: '작업치료사 출신 박대인 원장이 SFMA 등 기능적 움직임 평가를 바탕으로 일상 동작과 운동 목표에 맞춘 세션을 진행합니다.',
+      desc: '작업치료사 원장이 SFMA 등 기능적 움직임 평가를 바탕으로 일상 동작과 운동 목표에 맞춘 세션을 진행합니다.',
       href: '#program-rehab',
       linkLabel: '1:1 재활 프로그램 보기'
     },
@@ -51,7 +51,6 @@
       badge: '입문자 추천 · 잠들기 전',
       line: '“꽃과 허브가 어우러진, 부드럽고 포근한 향”',
       scene: '잠들기 전 손바닥에 한 방울, 또는 따뜻한 물에 풀어 수건으로 목·어깨를 감쌀 때 잘 어울립니다.',
-      href: 'shop/#oil-lavender'
     },
     orange: {
       name: '오렌지 스윗 에센셜 오일',
@@ -60,16 +59,14 @@
       badge: '입문자 추천 · 기분 전환',
       line: '“껍질을 막 벗긴 오렌지처럼 밝고 달콤한 향”',
       scene: '기분을 가볍게 바꾸고 싶은 오후, 디퓨저에 2~3방울을 떨어뜨려 보세요.',
-      href: 'shop/#oil-orange'
     },
     rosemary: {
       name: '로즈마리 캠퍼 에센셜 오일',
       en: 'Rosemary ct. Camphor · 10ml',
       price: '26,000원',
-      badge: '집중할 때 · 임산부 주의',
+      badge: '집중할 때',
       line: '“알싸하고 시원하게 코끝을 깨우는 허브 향”',
-      scene: '집중이 필요한 오전, 티슈에 1방울 떨어뜨려 맡아보세요. 임산부는 사용 전 전문가와 상담해 주세요.',
-      href: 'shop/#oil-rosemary'
+      scene: '집중이 필요한 오전, 티슈에 1방울 떨어뜨려 맡아보세요.',
     },
     frankincense: {
       name: '프랭킨센스 에센셜 오일',
@@ -78,7 +75,6 @@
       badge: '숨 고르기',
       line: '“수지를 천천히 태울 때처럼 깊고 차분한 향”',
       scene: '호흡을 고르고 싶은 저녁, 디퓨저에 3~5방울을 떨어뜨려 보세요.',
-      href: 'shop/#oil-frankincense'
     }
   };
 
@@ -240,14 +236,10 @@
         '<p class="rc-line">' + pick.oil.line + '</p>' +
         '<p>' + pick.oil.scene + '</p>' +
         '<p class="rc-price">' + pick.oil.price + '</p>' +
-        '<div class="rc-links">' +
-          '<a class="text-link" href="' + pick.oil.href + '">스토어에서 오일 보기 →</a>' +
-        '</div>' +
       '</div>';
 
     altBox.innerHTML =
-      '<span>함께 보면 좋은 향 — <strong>' + pick.alt.name + '</strong> ' + pick.alt.price + '</span>' +
-      '<a class="text-link" href="' + pick.alt.href + '">' + pick.alt.name + ' 보기 →</a>';
+      '<span>함께 보면 좋은 향 — <strong>' + pick.alt.name + '</strong> ' + pick.alt.price + '</span>';
     altBox.removeAttribute('hidden');
 
     if (summaryEl) {
