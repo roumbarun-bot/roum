@@ -1036,27 +1036,18 @@ ol {
 
 /* ---------- 수강료 ---------- */
 
-.price-block {
-  display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 44px);
-  align-items: start;
-  margin-top: 30px;
+.price-head {
+  margin-bottom: 0;
+  text-align: center;
 }
 
-.price-figure img {
-  width: 100%;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: #fff;
+.price-head .lead {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 560px;
 }
 
-.price-tables {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
+/* 스토어 상품 가격표 (/shop/ 공용) */
 .price-table {
   width: 100%;
   border-collapse: collapse;
@@ -1098,6 +1089,107 @@ ol {
   font-weight: 600;
   color: var(--green);
   white-space: nowrap;
+}
+
+/* 1:1 · 2:1 레슨을 한 장의 카드 안에 나란히(모바일 1열) — 빈칸 없이 균형 잡힌 가격표 */
+.price-block {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 980px;
+  margin: clamp(30px, 3.6vw, 44px) auto 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.price-panel {
+  padding: clamp(26px, 2.6vw, 36px) clamp(24px, 2.6vw, 36px) clamp(18px, 1.8vw, 24px);
+}
+
+.price-panel + .price-panel {
+  border-left: 1px solid var(--line);
+}
+
+.price-panel-title {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(21px, 2vw, 25px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.price-panel-title::before {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 2px;
+  margin-bottom: 14px;
+  background: var(--wood);
+}
+
+.price-block .price-table {
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  font-size: 16px;
+}
+
+.price-block .price-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.price-block .price-table th,
+.price-block .price-table td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.price-block .price-table thead th {
+  padding: 0 0 10px;
+  background: transparent;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--wood);
+}
+
+.price-block .price-table thead th:last-child,
+.price-block .price-table td:last-child {
+  text-align: right;
+}
+
+.price-block .price-table tbody td:first-child {
+  color: var(--ink);
+}
+
+.price-block .price-table td:last-child {
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.price-block .price-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .price-extra {
@@ -3092,10 +3184,12 @@ ol {
 
   .price-block {
     grid-template-columns: 1fr;
+    max-width: 560px;
   }
 
-  .price-figure {
-    max-width: 300px;
+  .price-panel + .price-panel {
+    border-left: 0;
+    border-top: 1px solid var(--line);
   }
 
   .contact-grid,
@@ -3185,9 +3279,12 @@ ol {
   }
 
   .option-grid,
-  .result-grid,
-  .price-tables {
+  .result-grid {
     grid-template-columns: 1fr;
+  }
+
+  .price-panel {
+    padding: 24px 22px 16px;
   }
 
   .aroma-grid {
