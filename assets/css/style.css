@@ -3252,7 +3252,9 @@ ol {
 
 .more-body .cred-list li {
   background: var(--oat);
-  font-size: 12.5px;
+  padding: 4px 10px;
+  font-size: 12px;
+  letter-spacing: -0.01em;
 }
 
 .price-more {
@@ -3451,9 +3453,48 @@ ol {
 }
 
 .cred-list--key li {
-  padding: 4px 11px;
+  padding: 4px 10px;
   background: var(--oat);
   font-size: 12.5px;
+}
+
+/* 2027-01-02: ALL ROUNDER LAB — 정규 / 심화 / 자율신경계 이완기법 칩 한 줄 조정.
+   글씨를 12px로 살짝 줄이고 좌우 여백을 좁혀 데스크톱(1440)·모바일(390)에서 한 줄로 유지.
+   두 원장 카드 높이 균형(454px)은 상단 대표 칩 7개가 4줄 안에 들어가는 것으로 유지한다. */
+.cred-list li.cred-oneline {
+  white-space: nowrap;
+  padding-left: 10px;
+  padding-right: 10px;
+  font-size: 12px;
+  line-height: 21.75px;
+  letter-spacing: -0.01em;
+}
+
+/* 좌우 2열 카드가 좁아지는 중간 폭(1021~1180px)에서는 자연 줄바꿈을 허용해 넘침을 막는다 */
+@media (min-width: 1021px) and (max-width: 1180px) {
+  .cred-list li.cred-oneline {
+    white-space: normal;
+  }
+}
+
+/* 좁은 모바일(≤400px): 글씨를 폭에 비례해 조금 더 줄여 한 줄 유지 */
+@media (max-width: 400px) {
+  .cred-list--key {
+    column-gap: 5px;
+  }
+
+  .cred-list li.cred-oneline {
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: clamp(10px, 2.95vw, 12px);
+  }
+}
+
+/* 아주 좁은 화면(≤345px)에서는 두 줄로 자연스럽게 접히도록 */
+@media (max-width: 345px) {
+  .cred-list li.cred-oneline {
+    white-space: normal;
+  }
 }
 
 .director-bio {
